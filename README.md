@@ -1,13 +1,15 @@
-# NetPulse (iOS SideStore Edition)
+# NetPulse
 
-- **Bundle ID**: `com.sidestore.netpulse`
-- **Target**: Single-target iOS 16.0+ (Zero paid entitlements, SideStore free cert compatible)
-- **Built via**: GitHub Actions (`macos-latest` + `xcodegen`)
+iOS network diagnostics, LAN & port scanner, and BLE proximity radar built with SwiftUI, `Network.framework`, `CoreBluetooth`, and POSIX sockets.
 
-## Hướng dẫn build IPA ngay trên iPhone (Không cần PC)
+## Features
 
-1. Tạo một Repository mới trên GitHub (Public hoặc Private đều được).
-2. Upload toàn bộ nội dung bên trong thư mục giải nén từ file ZIP này lên nhánh `main` (đảm bảo giữ nguyên thư mục `.github/workflows/build-ipa.yml`, `project.yml`, và `Sources/`).
-3. Trên trình duyệt Safari, vào tab **Actions** của repo -> chọn **Build Unsigned IPA (NetPulse)** -> bấm **Run workflow**.
-4. Chờ khoảng 2–4 phút cho tới khi dấu tích xanh hiện lên, kéo xuống phần **Artifacts** và tải về `NetPulse-unsigned-ipa.zip`.
-5. Giải nén trong app **Tệp (Files)** để lấy `NetPulse-unsigned.ipa`, sau đó chia sẻ sang **SideStore** để ký và cài đặt!
+- **Network Doctor**: Dual-path latency monitor (Gateway vs WAN), jitter & packet loss, Bufferbloat load test, and UDP/53 DNS benchmark.
+- **LAN & Port Scanner**: Concurrent `/24` sweep with Bonjour/mDNS resolution, 14-port TCP scanner, and baseline diffing.
+- **BLE Proximity Radar**: Real-time `CoreBluetooth` RSSI radar, distance estimation, vendor decoding, and haptic proximity pinning.
+- **Toolkit & Dual UI**: HTTP/TLS timing inspector, Wake-on-LAN Magic Packet sender, CIDR calculator, and live **iPhone Native / Terminal** mode toggle.
+
+## Build
+
+- **Bundle ID**: `com.sidestore.netpulse` (iOS 16.0+, single-target, no paid entitlements)
+- **CI**: Run **Build Unsigned IPA (NetPulse)** in GitHub Actions and install the artifact via SideStore.
